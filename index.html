@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ivan Ehsan — CFD Researcher</title>
-<meta name="description" content="Ivan Ehsan — Computational Fluid Dynamics researcher. Patient-specific biofluid simulation, multiphase flows, experimental validation. IIT Bombay.">
+<meta name="description" content="Ivan Ehsan — Computational Fluid Dynamics researcher. Patient-specific biofluid simulation, parallel C++ solver development (MPI–OpenMP) for atmospheric convection, multiphase flows, experimental validation. IIT Bombay.">
 <style>
   :root{
     --ink:#1c2733; --muted:#5a6a7a; --faint:#8a97a5;
@@ -102,11 +102,12 @@
   <div class="wrap">
     <h1>Ivan Ehsan</h1>
     <div class="role">COMPUTATIONAL FLUID DYNAMICS RESEARCHER · IIT BOMBAY</div>
-    <p class="tag">I study transport phenomena in complex, real-world geometries — from airflow, heat and aerosol transport in CT-reconstructed human airways to flow and combustion in engineering systems — combining patient-specific CFD simulation with hands-on experimental validation.</p>
+    <p class="tag">I study transport phenomena in complex, real-world systems — from airflow, heat and aerosol transport in CT-reconstructed human airways to flow and combustion in engineering devices — combining patient-specific CFD and parallel solver development for atmospheric convection with hands-on experimental validation.</p>
     <div class="seeking">Open to opportunities in fluid mechanics and related fields</div>
     <div class="links">
       <a class="primary" href="assets/Ivan_Ehsan_CV.pdf" download>Download CV</a>
       <a href="https://scholar.google.com/citations?user=WETiA9wAAAAJ" target="_blank" rel="noopener">Google Scholar</a>
+      <a href="https://orcid.org/0009-0003-5031-4366" target="_blank" rel="noopener">ORCID</a>
       <a href="https://github.com/bondscar" target="_blank" rel="noopener">GitHub</a>
       <a href="mailto:ivanen911@gmail.com">Email</a>
     </div>
@@ -116,6 +117,11 @@
 <section id="research">
   <div class="wrap">
     <h2>Research</h2>
+
+    <div class="research-block">
+      <h3>High-performance solver development for atmospheric convection</h3>
+      <p>Since January 2026, as a Junior Research Fellow at IIT Bombay with Prof. S. Ravichandran, revamping Megha-5 — an in-house C++ flow solver for atmospheric convection. Implemented hybrid MPI–OpenMP parallelism with non-blocking communication; developed an FFT–FFT–TDMA Poisson solver for non-uniform vertical grids with verified second-order convergence; and built automated regression tests (3D lid-driven cavity, validated against benchmark data) that guarantee bit-for-bit identical results across parallel configurations. GPU acceleration is the next phase.</p>
+    </div>
 
     <div class="research-block">
       <h3>Patient-specific biofluid mechanics</h3>
@@ -129,7 +135,7 @@
 
     <div class="research-block">
       <h3>CFD–experiment coupled studies</h3>
-      <p>At IIT Bombay, CFD analysis and experimental testing of domestic pressure regulators for LPG systems and hydrogen–air premixed micro-combustors. Earlier, at CSIR-CMERI and IIT Jodhpur: SI-engine combustion simulation, bio-fuel combustion, and design and fabrication of a micro gas turbine test rig with full optical and emissions instrumentation.</p>
+      <p>At IIT Bombay, combustion simulation of hydrogen–air premixed micro-combustors, focusing on flame stability, temperature distribution and efficiency. Earlier, at CSIR-CMERI and IIT Jodhpur: SI-engine combustion simulation, bio-fuel combustion, and design and fabrication of a micro gas turbine test rig with full optical and emissions instrumentation.</p>
     </div>
 
     <h3 style="font-size:18px;margin:30px 0 4px">Proposed research directions</h3>
@@ -175,6 +181,7 @@
       <tr><td><strong>CFD solvers:</strong> ANSYS Fluent, CONVERGE, OpenFOAM, Basilisk</td><td><strong>Flow loops:</strong> DAQ systems, ALICAT mass-flow meters, Testo 350 gas analyzer</td></tr>
       <tr><td><strong>Customisation:</strong> Fluent UDF coding (C), MATLAB analysis</td><td><strong>Visualisation:</strong> High-speed Phantom cameras, CCD, StellarNet spectrometer</td></tr>
       <tr><td><strong>Post-processing:</strong> Tecplot, ANSYS post, OriginLab</td><td><strong>Diagnostics:</strong> FLIR thermography, exhaust and emissions analysis</td></tr>
+      <tr><td><strong>Solver development &amp; HPC:</strong> C++, hybrid MPI–OpenMP, FFT-based Poisson solvers, regression testing, Git, Linux</td><td><strong>Design &amp; fabrication:</strong> SolidWorks, Fusion 360 — micro gas turbine test rig</td></tr>
     </table>
   </div>
 </section>
@@ -202,7 +209,7 @@
     <div class="pub">
       <div class="title">Patient-specific simulation of particle dynamics in the respiratory airways from CT-scan-reconstructed images using a continuous phase modelling framework</div>
       <div class="authors">S. Samanta, <strong>I. Ehsan</strong>, H. Hirani, S. Chakraborty</div>
-      <div class="venue">Computer Methods and Programs in Biomedicine, 2025</div>
+      <div class="venue">Computers in Biology and Medicine, 2025</div>
       <div class="focus"><b>KEY FOCUS</b> — Baseline computational framework for patient-specific airway reconstruction and particle dynamics.</div>
       <a href="https://doi.org/10.1016/j.compbiomed.2025.110354" target="_blank" rel="noopener">doi:10.1016/j.compbiomed.2025.110354</a>
     </div>
@@ -245,6 +252,7 @@
     <div class="contact-grid">
       <a href="mailto:ivanen911@gmail.com"><span class="lbl">Email</span>ivanen911@gmail.com</a>
       <a href="https://scholar.google.com/citations?user=WETiA9wAAAAJ" target="_blank" rel="noopener"><span class="lbl">Google Scholar</span>Publications profile</a>
+      <a href="https://orcid.org/0009-0003-5031-4366" target="_blank" rel="noopener"><span class="lbl">ORCID</span>0009-0003-5031-4366</a>
       <a href="https://github.com/bondscar" target="_blank" rel="noopener"><span class="lbl">GitHub</span>bondscar</a>
     </div>
   </div>
