@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ivan Ehsan — CFD Researcher</title>
-<meta name="description" content="Ivan Ehsan — Computational Fluid Dynamics researcher. Patient-specific biofluid simulation, parallel C++ solver development (MPI–OpenMP) for atmospheric convection, multiphase flows, experimental validation. IIT Bombay.">
+<meta name="description" content="Ivan Ehsan — Computational Fluid Dynamics researcher. Patient-specific biofluid simulation, GPU-accelerated parallel C++ solver development (MPI–OpenMP, multi-GPU) for atmospheric convection, multiphase flows, experimental validation. IIT Bombay.">
 <style>
   :root{
     --ink:#1c2733; --muted:#5a6a7a; --faint:#8a97a5;
@@ -46,6 +46,8 @@
   .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
   .gallery figure{background:var(--bg-alt);border:1px solid var(--line);border-radius:6px;overflow:hidden}
   .gallery img,.gallery video{width:100%;height:190px;object-fit:cover;display:block;background:#0d1520}
+  .gallery figure.wide{grid-column:1/-1}
+  .gallery figure.wide img{height:auto;object-fit:contain;background:#fff}
   .gallery figcaption{font-family:Arial,Helvetica,sans-serif;font-size:13px;color:var(--muted);padding:10px 12px}
   table.skills{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:6px}
   table.skills th{font-family:Arial,Helvetica,sans-serif;font-size:13.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--accent);text-align:left;padding:10px 14px;background:var(--accent-soft)}
@@ -102,7 +104,7 @@
   <div class="wrap">
     <h1>Ivan Ehsan</h1>
     <div class="role">COMPUTATIONAL FLUID DYNAMICS RESEARCHER · IIT BOMBAY</div>
-    <p class="tag">I study transport phenomena in complex, real-world systems — from airflow, heat and aerosol transport in CT-reconstructed human airways to flow and combustion in engineering devices — combining patient-specific CFD and parallel solver development for atmospheric convection with hands-on experimental validation.</p>
+    <p class="tag">I study transport phenomena in complex, real-world systems — from airflow, heat and aerosol transport in CT-reconstructed human airways to flow and combustion in engineering devices — combining patient-specific CFD and GPU-accelerated solver development for atmospheric convection with hands-on experimental validation.</p>
     <div class="seeking">Open to opportunities in fluid mechanics and related fields</div>
     <div class="links">
       <a class="primary" href="assets/Ivan_Ehsan_CV.pdf" download>Download CV</a>
@@ -120,7 +122,7 @@
 
     <div class="research-block">
       <h3>High-performance solver development for atmospheric convection</h3>
-      <p>Since January 2026, as a Junior Research Fellow at IIT Bombay with Prof. S. Ravichandran, revamping Megha-5 — an in-house C++ flow solver for atmospheric convection. Implemented hybrid MPI–OpenMP parallelism with non-blocking communication; developed an FFT–FFT–TDMA Poisson solver for non-uniform vertical grids with verified second-order convergence; and built automated regression tests (3D lid-driven cavity, validated against benchmark data) that guarantee bit-for-bit identical results across parallel configurations. GPU acceleration is the next phase.</p>
+      <p>Since January 2026, as a Junior Research Fellow at IIT Bombay with Prof. S. Ravichandran, redeveloping Megha-5 — an in-house C++ Navier–Stokes solver for atmospheric convection. Implemented hybrid MPI–OpenMP parallelism and ported the full time step to multiple GPUs: three A100 GPUs now run 5.8× faster than a 112-core CPU node. Developed an FFT–FFT–TDMA Poisson solver for non-uniform grids and an entropically damped artificial compressibility (EDAC) formulation, both validated on Rayleigh–Bénard and differentially heated cavity benchmarks up to Ra = 10<sup>6</sup>.</p>
     </div>
 
     <div class="research-block">
@@ -141,16 +143,16 @@
     <h3 style="font-size:18px;margin:30px 0 4px">Proposed research directions</h3>
     <div class="themes">
       <div class="theme">
-        <h4>PATIENT-SPECIFIC HEMODYNAMIC MODELLING</h4>
-        <p>Translating clinical imaging (CT/MRI) into high-resolution cardiovascular geometries; transient, pulsatile blood-flow physics under resting and stressed physiological conditions.</p>
+        <h4>CONVECTION &amp; HIGH-PERFORMANCE DNS</h4>
+        <p>Direct numerical simulation of buoyancy-driven and moist convection on GPU-accelerated parallel solvers, resolving the small-scale physics that coarse atmospheric models have to parameterise.</p>
       </div>
       <div class="theme">
-        <h4>COUPLED COMPUTATIONAL–EXPERIMENTAL FRAMEWORKS</h4>
-        <p>Workflows where high-fidelity CFD metrics — wall shear stress, pressure drops — are directly validated with optical and pressure–flow diagnostics on physical setups.</p>
+        <h4>PARTICLES &amp; AEROSOLS IN COMPLEX FLOWS</h4>
+        <p>How flow, heat transfer and geometry govern the transport and deposition of particles — from inhaled aerosols in the human airway to airborne particles in ventilated spaces.</p>
       </div>
       <div class="theme">
-        <h4>NUMERICAL CUSTOMISATION &amp; DIAGNOSTIC OPTIMISATION</h4>
-        <p>Custom code development (UDFs) and data-driven analysis that turn complex hydrodynamic data into clear, interpretable metrics supporting clinical decision-making.</p>
+        <h4>PATIENT-SPECIFIC BIOFLUID MECHANICS</h4>
+        <p>Turning clinical CT/MRI scans into high-resolution geometries for respiratory and blood-flow simulation, with CFD predictions validated against physical experiments.</p>
       </div>
     </div>
   </div>
@@ -160,6 +162,7 @@
   <div class="wrap">
     <h2>Research in pictures</h2>
     <div class="gallery">
+      <figure class="wide"><img src="media/megha5-moist-bubble.gif" alt="Rising moist bubble forming a cloud cap: liquid water path, mid-plane liquid water and vertical velocity" loading="lazy" onerror="this.parentElement.style.display='none'"><figcaption>Rising moist bubble in 3D (Megha-5): condensation forms a cloud cap that evaporates as the thermal reaches the domain top. Left to right — liquid water path, mid-plane liquid water, mid-plane vertical velocity.</figcaption></figure>
       <figure><video src="media/vortex-merger.mp4" autoplay muted loop playsinline onerror="this.parentElement.style.display='none'"></video><figcaption>Two-vortex merger — vorticity field at Re = 5000 (Basilisk)</figcaption></figure>
       <figure><video src="media/airway-particles.mp4" autoplay muted loop playsinline onerror="this.parentElement.style.display='none'"></video><figcaption>Unsteady particle deposition in human airways — patient-specific CFD</figcaption></figure>
       <figure><video src="media/sandia-flame.mp4" autoplay muted loop playsinline onerror="this.parentElement.style.display='none'"></video><figcaption>Sandia hydrogen combustion simulation with adaptive mesh refinement</figcaption></figure>
@@ -181,7 +184,7 @@
       <tr><td><strong>CFD solvers:</strong> ANSYS Fluent, CONVERGE, OpenFOAM, Basilisk</td><td><strong>Flow loops:</strong> DAQ systems, ALICAT mass-flow meters, Testo 350 gas analyzer</td></tr>
       <tr><td><strong>Customisation:</strong> Fluent UDF coding (C), MATLAB analysis</td><td><strong>Visualisation:</strong> High-speed Phantom cameras, CCD, StellarNet spectrometer</td></tr>
       <tr><td><strong>Post-processing:</strong> Tecplot, ANSYS post, OriginLab</td><td><strong>Diagnostics:</strong> FLIR thermography, exhaust and emissions analysis</td></tr>
-      <tr><td><strong>Solver development &amp; HPC:</strong> C++, hybrid MPI–OpenMP, FFT-based Poisson solvers, regression testing, Git, Linux</td><td><strong>Design &amp; fabrication:</strong> SolidWorks, Fusion 360 — micro gas turbine test rig</td></tr>
+      <tr><td><strong>Solver development &amp; HPC:</strong> C++, hybrid MPI–OpenMP, multi-GPU porting (A100), FFT-based Poisson solvers, Git, Linux</td><td><strong>Design &amp; fabrication:</strong> SolidWorks, Fusion 360 — micro gas turbine test rig</td></tr>
     </table>
   </div>
 </section>
@@ -248,7 +251,7 @@
 <section id="contact">
   <div class="wrap">
     <h2>Contact</h2>
-    <p style="color:var(--muted);margin-bottom:16px">I am always happy to discuss research, collaboration, or PhD opportunities in computational fluid dynamics and biofluid mechanics.</p>
+    <p style="color:var(--muted);margin-bottom:16px">I am always happy to discuss research, collaboration, or PhD opportunities in fluid mechanics — from convection and aerosol transport to biofluid flows.</p>
     <div class="contact-grid">
       <a href="mailto:ivanen911@gmail.com"><span class="lbl">Email</span>ivanen911@gmail.com</a>
       <a href="https://scholar.google.com/citations?user=WETiA9wAAAAJ" target="_blank" rel="noopener"><span class="lbl">Google Scholar</span>Publications profile</a>
